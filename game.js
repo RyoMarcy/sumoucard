@@ -4,36 +4,43 @@
 
 // --- カードデータ（力+技 = 各ランク固定予算） ---
 // 4人×3枚=12枚必要なので各プール14枚用意
+// w = 得意技のダイス値（1〜6、WAZA_BY_DICEに対応）
 const POOLS = {
     SEKIWAKE: [  // 予算5
-        {k:"若", p:5, t:0}, {k:"貴", p:4, t:1}, {k:"山", p:3, t:2},
-        {k:"海", p:2, t:3}, {k:"里", p:1, t:4}, {k:"丸", p:5, t:0},
-        {k:"風", p:4, t:1}, {k:"新", p:3, t:2}, {k:"藤", p:2, t:3},
-        {k:"峰", p:1, t:4}, {k:"輝", p:3, t:2}, {k:"翠", p:4, t:1},
-        {k:"嵐", p:5, t:0}, {k:"浪", p:2, t:3}
+        {k:"若", p:5, t:0, w:3}, {k:"貴", p:4, t:1, w:4}, {k:"山", p:3, t:2, w:3},
+        {k:"海", p:2, t:3, w:6}, {k:"里", p:1, t:4, w:1}, {k:"丸", p:5, t:0, w:2},
+        {k:"風", p:4, t:1, w:1}, {k:"新", p:3, t:2, w:5}, {k:"藤", p:2, t:3, w:4},
+        {k:"峰", p:1, t:4, w:1}, {k:"輝", p:3, t:2, w:5}, {k:"翠", p:4, t:1, w:2},
+        {k:"嵐", p:5, t:0, w:6}, {k:"浪", p:2, t:3, w:4},
+        {k:"朝", p:4, t:1, w:3}, {k:"鉄", p:5, t:0, w:5}, {k:"龍", p:2, t:3, w:6},
+        {k:"剣", p:3, t:2, w:4}, {k:"凜", p:1, t:4, w:1}
     ],
     OZEKI: [  // 予算9
-        {k:"若", p:9, t:0}, {k:"琴", p:7, t:2}, {k:"大", p:8, t:1},
-        {k:"龍", p:6, t:3}, {k:"翔", p:5, t:4}, {k:"豪", p:9, t:0},
-        {k:"霧", p:5, t:4}, {k:"錦", p:7, t:2}, {k:"鷹", p:8, t:1},
-        {k:"雄", p:6, t:3}, {k:"凰", p:9, t:0}, {k:"虎", p:7, t:2},
-        {k:"武", p:8, t:1}, {k:"嶋", p:6, t:3}
+        {k:"若", p:9, t:0, w:3}, {k:"琴", p:7, t:2, w:4}, {k:"大", p:8, t:1, w:2},
+        {k:"龍", p:6, t:3, w:6}, {k:"翔", p:5, t:4, w:1}, {k:"豪", p:9, t:0, w:5},
+        {k:"霧", p:5, t:4, w:1}, {k:"錦", p:7, t:2, w:4}, {k:"鷹", p:8, t:1, w:5},
+        {k:"雄", p:6, t:3, w:3}, {k:"凰", p:9, t:0, w:2}, {k:"虎", p:7, t:2, w:6},
+        {k:"武", p:8, t:1, w:2}, {k:"嶋", p:6, t:3, w:3},
+        {k:"朝", p:8, t:1, w:3}, {k:"勝", p:6, t:3, w:5}, {k:"力", p:9, t:0, w:2},
+        {k:"牙", p:7, t:2, w:5}, {k:"獅", p:5, t:4, w:4}
     ],
     YOKOZUNA: [  // 予算12
-        {k:"若", p:12, t:0}, {k:"照", p:11, t:1}, {k:"鵬",  p:9, t:3},
-        {k:"富士", p:10, t:2}, {k:"皇", p:9, t:3}, {k:"神", p:8, t:4},
-        {k:"覇", p:12, t:0}, {k:"白", p:8, t:4}, {k:"天",  p:9, t:3},
-        {k:"極", p:11, t:1}, {k:"剛", p:10, t:2}, {k:"聖", p:9, t:3},
-        {k:"雲", p:12, t:0}, {k:"崇", p:8, t:4}
+        {k:"若", p:12, t:0, w:3}, {k:"照", p:11, t:1, w:5}, {k:"鵬",  p:9, t:3, w:4},
+        {k:"富士", p:10, t:2, w:3}, {k:"皇", p:9, t:3, w:6}, {k:"神", p:8, t:4, w:1},
+        {k:"覇", p:12, t:0, w:2}, {k:"白", p:8, t:4, w:3}, {k:"天",  p:9, t:3, w:6},
+        {k:"極", p:11, t:1, w:5}, {k:"剛", p:10, t:2, w:2}, {k:"聖", p:9, t:3, w:4},
+        {k:"雲", p:12, t:0, w:5}, {k:"崇", p:8, t:4, w:1},
+        {k:"朝", p:11, t:1, w:3}, {k:"竜", p:10, t:2, w:6}, {k:"磐", p:9, t:3, w:3},
+        {k:"轟", p:12, t:0, w:5}, {k:"碧", p:8, t:4, w:4}
     ]
 };
 
 const RARE_CARDS = [
-    {k:"雷", p:8, t:0, rare:true, desc:"天下無双の豪腕"},
-    {k:"嵐", p:5, t:3, rare:true, desc:"舞うように技が冴える"},
-    {k:"剛", p:7, t:1, rare:true, desc:"揺るぎなき鋼の体"},
-    {k:"巌", p:6, t:2, rare:true, desc:"千鍛万錬の肉体"},
-    {k:"炎", p:4, t:4, rare:true, desc:"魂の限り技を磨く"}
+    {k:"雷", p:8, t:0, w:5, rare:true, desc:"天下無双の豪腕"},
+    {k:"嵐", p:5, t:3, w:6, rare:true, desc:"舞うように技が冴える"},
+    {k:"剛", p:7, t:1, w:2, rare:true, desc:"揺るぎなき鋼の体"},
+    {k:"巌", p:6, t:2, w:3, rare:true, desc:"千鍛万錬の肉体"},
+    {k:"炎", p:4, t:4, w:5, rare:true, desc:"魂の限り技を磨く"}
 ];
 
 const COMBOS = [
@@ -61,8 +68,8 @@ const TRAINING_EVENTS = [
 ];
 
 const WAZA_BY_DICE = {
-    1: "変化でかわす", 2: "押し出し", 3: "寄り切り",
-    4: "上手投げ",    5: "突き倒し", 6: "うっちゃり！！"
+    1: "叩き込み",     2: "押し出し", 3: "寄り切り",
+    4: "上手投げ",    5: "突き倒し", 6: "吊り出し！！"
 };
 
 // 総当たりの対戦組み合わせ（インデックス）
@@ -229,6 +236,7 @@ function renderDraft() {
             <div class="kanji">${card.k}</div>
             <div class="stats">力:${card.p}</div>
             ${techPipsHTML(card.t)}
+            <div class="waza-label">得意：<span class="waza-name">${WAZA_BY_DICE[card.w]}</span></div>
             ${card.desc ? `<div class="combo-banner">${card.desc}</div>` : ''}
         `;
         div.onclick = () => selectCard(card, displayPool);
@@ -374,7 +382,8 @@ function completeHumanRikishi() {
     let power   = sel.reduce((s, c) => s + c.p, 0);
     let tech    = sel.reduce((s, c) => s + c.t, 0);
     const combo = checkCombo(sel);
-    const rikishi = { name, power, tech, rank: gameState.rank, selection: sel, combo };
+    const tokui = new Set(sel.map(c => c.w)); // 得意技セット
+    const rikishi = { name, power, tech, rank: gameState.rank, selection: sel, combo, tokui };
     human.team.push(rikishi);
     showTrainingModal(rikishi);
 }
@@ -393,7 +402,8 @@ function completeCpuRikishi(player) {
     if (combo) { power += combo.bonus.p; tech += combo.bonus.t; }
     const diceCount = gameState.rank === 'SEKIWAKE' ? 1 : gameState.rank === 'OZEKI' ? 2 : 3;
     power += rollMax(diceCount);
-    player.team.push({ name, power, tech, rank: gameState.rank, combo });
+    const tokui = new Set(sel.map(c => c.w));
+    player.team.push({ name, power, tech, rank: gameState.rank, combo, tokui });
 }
 
 // ==================== 稽古モーダル ====================
@@ -506,10 +516,11 @@ function updateTeamDisplay() {
         html += `
         <div class="rikishi-box">
             <span>
-                <strong>${RANK_LABEL[r.rank]}</strong> ${r.name}
+                <span style="font-size:0.72rem;color:#888;">${RANK_LABEL[r.rank]}</span>
+                <span class="rikishi-name" style="font-size:1.15rem;margin-left:4px;">${r.name}</span>
                 ${r.combo ? `<span class="waza-badge" style="background:var(--sumo-gold)">★コンボ</span>` : ''}
             </span>
-            <span>力:${r.power}(+${mod})${rerolls > 0 ? ` / ↩×${rerolls}` : ''}</span>
+            <span style="font-size:0.82rem;color:#666;">力:${r.power}(+${mod})${rerolls > 0 ? ` / ↩×${rerolls}` : ''}</span>
         </div>`;
     });
     document.getElementById('player-team').innerHTML = html;
@@ -541,7 +552,8 @@ function renderStandings(nextMatchIdx) {
             <tbody>`;
 
     ps.forEach(p => {
-        html += `<tr><th>${p.isHuman ? '👤' : '🤖'} ${p.label}</th>`;
+        const names = p.team.map(r => `<span class="rikishi-name" style="font-size:0.85rem;letter-spacing:2px;">${r.name}</span>`).join(' ');
+        html += `<tr><th>${p.isHuman ? '👤' : '🤖'} ${p.label}<br><span style="font-weight:normal;">${names}</span></th>`;
         ps.forEach(q => {
             if (p.id === q.id) {
                 html += `<td class="self-cell">―</td>`;
@@ -624,6 +636,8 @@ function playCpuMatch(matchIdx) {
 }
 
 // --- 3d6バトルのシミュレーション ---
+const TOKUI_BONUS = 2; // 得意技発動ボーナス
+
 function simulate3d6(rA, rB) {
     const modA = Math.floor(rA.power / 5), rerollsA = techToRerolls(rA.tech);
     const modB = Math.floor(rB.power / 5), rerollsB = techToRerolls(rB.tech);
@@ -639,9 +653,11 @@ function simulate3d6(rA, rB) {
     };
     const vA = applyRerolls(roll3(), rerollsA);
     const vB = applyRerolls(roll3(), rerollsB);
-    const aTotal = vA.reduce((s, x) => s + x, 0) + modA;
-    const bTotal = vB.reduce((s, x) => s + x, 0) + modB;
-    return { aWins: aTotal >= bTotal, aTotal, bTotal, vA, vB, modA, modB };
+    const tokA = rA.tokui && rA.tokui.has(Math.max(...vA)) ? TOKUI_BONUS : 0;
+    const tokB = rB.tokui && rB.tokui.has(Math.max(...vB)) ? TOKUI_BONUS : 0;
+    const aTotal = vA.reduce((s, x) => s + x, 0) + modA + tokA;
+    const bTotal = vB.reduce((s, x) => s + x, 0) + modB + tokB;
+    return { aWins: aTotal >= bTotal, aTotal, bTotal, vA, vB, modA, modB, tokA, tokB };
 }
 
 // --- 人間参加の試合（インタラクティブ・3番勝負） ---
@@ -679,11 +695,21 @@ function playBout(matchIdx, pa, pb, boutIdx, winsA, winsB) {
     const boutHeader = document.createElement('div');
     boutHeader.className = 'battle-log-step';
     boutHeader.innerHTML = `
-        <strong>【${rankLabel}戦】</strong>　${rA.name} vs ${rB.name}<br>
-        <span style="font-size:0.8rem;color:#888">
-            ${pa.label}：修正+${modA}${rrA > 0 ? ` ↩×${rrA}` : ''}
-            　${pb.label}：修正+${modB}${rrB > 0 ? ` ↩×${rrB}` : ''}
-        </span>`;
+        <div style="text-align:center;font-size:0.72rem;color:#aaa;letter-spacing:3px;margin-bottom:6px;">─── ${rankLabel}戦 ───</div>
+        <div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:6px;">
+            <div style="text-align:center;">
+                <span class="bout-rikishi-name">${rA.name}</span>
+                <span class="bout-player-label">${pa.label}</span>
+            </div>
+            <span style="color:#ccc;font-size:1rem;">vs</span>
+            <div style="text-align:center;">
+                <span class="bout-rikishi-name">${rB.name}</span>
+                <span class="bout-player-label">${pb.label}</span>
+            </div>
+        </div>
+        <div style="font-size:0.75rem;color:#aaa;text-align:center;">
+            修正+${modA}${rrA > 0 ? ` ↩×${rrA}` : ''}　vs　修正+${modB}${rrB > 0 ? ` ↩×${rrB}` : ''}
+        </div>`;
     log.appendChild(boutHeader);
 
     // 土俵際ボタン
@@ -691,6 +717,7 @@ function playBout(matchIdx, pa, pb, boutIdx, winsA, winsB) {
     rollBtn.className = 'roll-btn';
     rollBtn.innerText = '⚡ はっけよい、のこった！';
     area.appendChild(rollBtn);
+    rollBtn.scrollIntoView({ behavior: 'smooth' });
 
     rollBtn.onclick = () => {
         rollBtn.remove();
@@ -734,10 +761,12 @@ function playBout(matchIdx, pa, pb, boutIdx, winsA, winsB) {
             const rerolledA = applyRerolls(vA, pDices, rrA);
             const rerolledB = applyRerolls(vB, cDices, rrB);
 
-            const sumA = vA.reduce((s, x) => s + x, 0);
-            const sumB = vB.reduce((s, x) => s + x, 0);
-            const totA = sumA + modA;
-            const totB = sumB + modB;
+            const sumA  = vA.reduce((s, x) => s + x, 0);
+            const sumB  = vB.reduce((s, x) => s + x, 0);
+            const tokA  = rA.tokui && rA.tokui.has(Math.max(...vA)) ? TOKUI_BONUS : 0;
+            const tokB  = rB.tokui && rB.tokui.has(Math.max(...vB)) ? TOKUI_BONUS : 0;
+            const totA  = sumA + modA + tokA;
+            const totB  = sumB + modB + tokB;
             const boutWinA = totA >= totB;
 
             // ダイスチップHTML生成
@@ -753,16 +782,16 @@ function playBout(matchIdx, pa, pb, boutIdx, winsA, winsB) {
                 </div>
                 <div class="bout-result-row">
                     <div class="bout-side-block ${boutWinA ? 'winner-block' : ''}">
-                        <div class="bout-side-label">${pa.label}<br><span style="font-weight:normal;font-size:0.68rem;color:#aaa">${rA.name}</span></div>
+                        <div class="bout-side-label"><span class="bout-rikishi-name">${rA.name}</span><br><span class="bout-player-label">${pa.label}</span></div>
                         <div class="die-chips">${chipsHTML(vA, rerolledA)}</div>
-                        <div class="bout-sub">計${sumA}${modA > 0 ? `<span class="mod-badge">+${modA}</span>` : ''}</div>
+                        <div class="bout-sub">計${sumA}${modA > 0 ? `<span class="mod-badge">+${modA}</span>` : ''}${tokA > 0 ? `<span class="bonus-chip">得意+${tokA}</span>` : ''}</div>
                         <div class="bout-total ${boutWinA ? 'win' : 'lose'}">${totA}</div>
                     </div>
                     <div class="bout-vs">VS</div>
                     <div class="bout-side-block ${boutWinA ? '' : 'winner-block'}">
-                        <div class="bout-side-label">${pb.label}<br><span style="font-weight:normal;font-size:0.68rem;color:#aaa">${rB.name}</span></div>
+                        <div class="bout-side-label"><span class="bout-rikishi-name">${rB.name}</span><br><span class="bout-player-label">${pb.label}</span></div>
                         <div class="die-chips">${chipsHTML(vB, rerolledB)}</div>
-                        <div class="bout-sub">計${sumB}${modB > 0 ? `<span class="mod-badge">+${modB}</span>` : ''}</div>
+                        <div class="bout-sub">計${sumB}${modB > 0 ? `<span class="mod-badge">+${modB}</span>` : ''}${tokB > 0 ? `<span class="bonus-chip">得意+${tokB}</span>` : ''}</div>
                         <div class="bout-total ${boutWinA ? 'lose' : 'win'}">${totB}</div>
                     </div>
                 </div>

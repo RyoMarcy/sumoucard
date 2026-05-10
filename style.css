@@ -454,7 +454,17 @@ button.danger-btn:active { box-shadow: 0 2px 0 #7a2020; }
     animation: modalIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
 }
 
-/* ========== 名前表示 ========== */
+/* ========== 力士名 共通スタイル ========== */
+.rikishi-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #111;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.12);
+    display: inline-block;
+}
+
+/* ========== ドラフト中の名前表示 ========== */
 @keyframes nameUpdate {
     0%   { transform: scale(1); }
     40%  { transform: scale(1.08); color: var(--sumo-gold); }
@@ -462,12 +472,30 @@ button.danger-btn:active { box-shadow: 0 2px 0 #7a2020; }
 }
 
 .selection-name {
-    font-size: 2rem;
+    font-size: 2.2rem;
     font-weight: bold;
     color: var(--sumo-red);
     margin: 5px 0;
-    letter-spacing: 6px;
-    text-shadow: 1px 1px 0 rgba(179,62,62,0.2);
+    letter-spacing: 8px;
+    text-shadow: 2px 2px 0 rgba(179,62,62,0.15);
+}
+
+/* ========== 対戦中の力士名（大） ========== */
+.bout-rikishi-name {
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #111;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.bout-player-label {
+    font-size: 0.68rem;
+    color: #aaa;
+    letter-spacing: 1px;
 }
 
 /* ========== バトルログ ========== */
@@ -524,6 +552,32 @@ button.danger-btn:active { box-shadow: 0 2px 0 #7a2020; }
     margin-top: 2px;
 }
 
+.waza-label {
+    font-size: 0.68rem;
+    color: #888;
+    margin-top: 4px;
+    padding-top: 3px;
+    border-top: 1px dotted #e0e0e0;
+}
+
+.waza-label .waza-name {
+    color: var(--sumo-red);
+    font-weight: bold;
+}
+
+/* 得意技ボーナスチップ */
+.bonus-chip {
+    display: inline-block;
+    background: var(--sumo-gold);
+    color: white;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.65rem;
+    font-weight: bold;
+    margin-left: 3px;
+    vertical-align: middle;
+}
+
 /* ========== 対戦スコア ========== */
 .match-score-board {
     background: linear-gradient(135deg, #1a1a2e, #2d2d4e);
@@ -563,9 +617,7 @@ button.danger-btn:active { box-shadow: 0 2px 0 #7a2020; }
 }
 
 .bout-side-block.winner-block {
-    border-color: var(--sumo-blue);
-    background: rgba(62,94,179,0.06);
-    box-shadow: 0 0 8px rgba(62,94,179,0.15);
+    border-color: #ddd;
 }
 
 .bout-side-label {
