@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相撲ドラフトバトル Ver.7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game-container">
+    <header id="header">相撲ドラフトバトル</header>
+    <div id="screen">
+
+        <div id="status-area" class="team-status">
+            <div id="player-team"><small style="color:#aaa">まだ力士がいない…</small></div>
+        </div>
+
+        <div id="action-area">
+            <p id="instruction" style="text-align:center; font-weight:bold;">漢字を3枚選び、四股名を作れ！</p>
+            <div id="current-name-display" class="selection-name" style="text-align:center;">- - -</div>
+
+            <!-- ドットの凡例（常時表示） -->
+            <div class="pip-legend">
+                <span class="pip filled pip-demo"></span>＝技1点
+                &ensp;3個→↩×1&ensp;6個→↩×2&ensp;9個→↩×3
+            </div>
+
+            <!-- 選択中の技ゲージ（動的更新） -->
+            <div id="tech-gauge" class="tech-gauge"></div>
+
+            <div id="card-pool" class="card-list"></div>
+        </div>
+
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <h2 id="modal-title">稽古タイム！</h2>
+        <div id="modal-body">
+            <div id="modal-subtitle" class="selection-name"></div>
+            <div id="dice-area" class="dice-container"></div>
+            <div id="modal-result-text"></div>
+        </div>
+        <div id="modal-footer">
+            <button id="modal-action-btn">ダイスを振る！</button>
+            <button id="modal-close-btn" class="hidden" onclick="closeModal()">次へ進む</button>
+        </div>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
